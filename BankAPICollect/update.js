@@ -2,6 +2,10 @@ const BankAPILib = require('./src/functions/GetBankTransactions');
 require('dotenv').config();
 const cron = require('node-cron');
 
+var cliArgs = require('./src/functions/parse_options');
+
+console.log(cliArgs);
+
 async function GetAccounts() {
     try {
         const UpResponse = await BankAPILib.AuthenticateUp();
